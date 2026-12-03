@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design System — Projeto DIO</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================
+       1. DESIGN TOKENS (FUNDAÇÕES DO SISTEMA)
+       ========================================= */
+    :root {
+      /* 6 Categorias de Cores */
+      --color-primary: #2563EB;
+      --color-primary-hover: #1D4ED8;
+      --color-secondary: #7C3AED;
+      --color-tertiary: #F59E0B;
+
+      /* Neutras */
+      --neutral-900: #0F172A;
+      --neutral-700: #334155;
+      --neutral-500: #64748B;
+      --neutral-200: #E2E8F0;
+      --neutral-100: #F8FAFC;
+      --neutral-white: #FFFFFF;
+
+      /* Semânticas (Estado) */
+      --semantic-success: #10B981;
+      --semantic-error: #EF4444;
+      --semantic-warning: #F59E0B;
+      --semantic-info: #0EA5E9;
+
+      /* Gradientes */
+      --gradient-brand: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
+      --gradient-accent: linear-gradient(135deg, #F59E0B 0%, #EF4444 100%);
+
+      /* Micro Espaçamentos (Internos / Componentes) */
+      --space-micro-xs: 4px;
+      --space-micro-sm: 8px;
+      --space-micro-md: 16px;
+
+      /* Macro Espaçamentos (Layout / Seções) */
+      --space-macro-sm: 32px;
+      --space-macro-md: 48px;
+      --space-macro-lg: 64px;
+
+      /* Tipografia e Bordas */
+      --font-family: 'Inter', sans-serif;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--neutral-100);
+      color: var(--neutral-900);
+      line-height: 1.5;
+      padding: var(--space-macro-md) var(--space-macro-sm);
+    }
+
+    .board-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--neutral-white);
+      border: 1px solid var(--neutral-200);
+      border-radius: 16px;
+      padding: var(--space-macro-md);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Cabeçalho da Prancha */
+    .board-header {
+      border-bottom: 2px solid var(--neutral-200);
+      padding-bottom: var(--space-macro-sm);
+      margin-bottom: var(--space-macro-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .board-header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--neutral-900);
+    }
+
+    .board-header p {
+      color: var(--neutral-500);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .badge-version {
+      background: var(--neutral-100);
+      border: 1px solid var(--neutral-200);
+      color: var(--neutral-700);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Seções */
+    .section {
+      margin-bottom: var(--space-macro-lg);
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--neutral-900);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--neutral-500);
+      margin-bottom: 20px;
+    }
+
+    /* Grid de Cores */
+    .color-category-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--neutral-500);
+      margin: 16px 0 10px;
+    }
+
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 14px;
+    }
+
+    .color-card {
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--neutral-white);
+    }
+
+    .color-swatch {
+      height: 64px;
+      width: 100%;
+    }
+
+    .color-info {
+      padding: 10px;
+    }
+
+    .color-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--neutral-900);
+    }
+
+    .color-hex {
+      font-size: 11px;
+      color: var(--neutral-500);
+      font-family: monospace;
+    }
+
+    /* Tipografia e Espaçamento */
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-macro-sm);
+    }
+
+    @media (max-width: 768px) {
+      .grid-2col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .box-panel {
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      background: var(--neutral-100);
+    }
+
+    .type-row {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--neutral-200);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .type-row:last-child {
+      border-bottom: none;
+    }
+
+    .type-meta {
+      font-size: 11px;
+      color: var(--neutral-500);
+      font-family: monospace;
+      white-space: nowrap;
+    }
+
+    .spacing-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .spacing-bar {
+      background: var(--color-primary);
+      height: 16px;
+      border-radius: 4px;
+      opacity: 0.85;
+    }
+
+    /* =========================================
+       2. COMPONENTES (ATOMIC DESIGN)
+       ========================================= */
+    .atomic-stage {
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 16px;
+      background: var(--neutral-white);
+    }
+
+    .atomic-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      background: #EFF6FF;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    .atoms-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* Átomos: Botões e Inputs */
+    .btn {
+      font-family: var(--font-family);
+      font-size: 14px;
+      font-weight: 600;
+      padding: var(--space-micro-sm) var(--space-micro-md);
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--color-primary);
+      color: var(--neutral-white);
+    }
+
+    .btn-primary:hover {
+      background: var(--color-primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--color-secondary);
+      color: var(--neutral-white);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--color-primary);
+      color: var(--color-primary);
+    }
+
+    .btn-disabled {
+      background: var(--neutral-200);
+      color: var(--neutral-500);
+      cursor: not-allowed;
+    }
+
+    .input-atom {
+      font-family: var(--font-family);
+      font-size: 14px;
+      padding: var(--space-micro-sm) 12px;
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius-sm);
+      outline: none;
+      min-width: 220px;
+    }
+
+    .input-atom:focus {
+      border-color: var(--color-primary);
+    }
+
+    /* Molécula: Barra de Busca */
+    .molecule-search {
+      display: inline-flex;
+      gap: var(--space-micro-sm);
+      background: var(--neutral-100);
+      padding: var(--space-micro-sm);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--neutral-200);
+    }
+
+    /* Organismo: Header / Navbar */
+    .organism-navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 14px 20px;
+      background: var(--neutral-900);
+      color: var(--neutral-white);
+      border-radius: var(--radius-md);
+    }
+
+    .nav-brand {
+      font-weight: 700;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gradient-brand);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--neutral-200);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="board-container">
+    <!-- CABEÇALHO -->
+    <header class="board-header">
+      <div>
+        <h1>Nexus UI — Design System</h1>
+        <p>Fundações Visuais, Design Tokens e Componentização via Atomic Design (Desafio DIO)</p>
+      </div>
+      <span class="badge-version">v1.0 • Style Guide</span>
+    </header>
+
+    <!-- 1. CORES (6 CATEGORIAS) -->
+    <section class="section">
+      <h2 class="section-title">01. Paleta de Cores (6 Categorias)</h2>
+      <p class="section-subtitle">Organização funcional de cores para consistência visual e hierarquia de interface.</p>
+
+      <div class="color-category-label">Marca: Primária, Secundária e Terciária</div>
+      <div class="color-grid">
+        <div class="color-card">
+          <div class="color-swatch" style="background: #2563EB;"></div>
+          <div class="color-info"><div class="color-name">Primária</div><div class="color-hex">#2563EB</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: #7C3AED;"></div>
+          <div class="color-info"><div class="color-name">Secundária</div><div class="color-hex">#7C3AED</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: #F59E0B;"></div>
+          <div class="color-info"><div class="color-name">Terciária (Accent)</div><div class="color-hex">#F59E0B</div></div>
+        </div>
+      </div>
+
+      <div class="color-category-label">Neutras (Superfícies, Bordas e Tipografia)</div>
+      <div class="color-grid">
+        <div class="color-card">
+          <div class="color-swatch" style="background: #0F172A;"></div>
+          <div class="color-info"><div class="color-name">Neutral 900</div><div class="color-hex">#0F172A</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: #64748B;"></div>
+          <div class="color-info"><div class="color-name">Neutral 500</div><div class="color-hex">#64748B</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: #E2E8F0;"></div>
+          <div class="color-info"><div class="color-name">Neutral 200</div><div class="color-hex">#E2E8F0</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: #F8FAFC; border-bottom: 1px solid #E2E8F0;"></div>
+          <div class="color-info"><div class="color-name">Neutral 100</div><div class="color-hex">#F8FAFC</div></div>
+        </div>
+      </div>
+
+      <div class="color-category-label">Semânticas (Estado) & Gradientes</div>
+      <div class="color-grid">
+        <div class="color-card">
+          <div class="color-swatch" style="background: #10B981;"></div>
+          <div class="color-info"><div class="color-name">Sucesso</div><div class="color-hex">#10B981</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: #EF4444;"></div>
+          <div class="color-info"><div class="color-name">Erro / Perigo</div><div class="color-hex">#EF4444</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: #0EA5E9;"></div>
+          <div class="color-info"><div class="color-name">Informação</div><div class="color-hex">#0EA5E9</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);"></div>
+          <div class="color-info"><div class="color-name">Gradiente Brand</div><div class="color-hex">Primary → Secondary</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TIPOGRAFIA E ESPAÇAMENTOS -->
+    <section class="section">
+      <h2 class="section-title">02. Tipografia & Espaçamentos</h2>
+      <p class="section-subtitle">Escala tipográfica (Inter) e régua de Micro e Macro espaçamentos (base 8px).</p>
+
+      <div class="grid-2col">
+        <!-- Tipografia -->
+        <div class="box-panel">
+          <div class="type-row">
+            <span style="font-size: 24px; font-weight: 700;">Heading 1</span>
+            <span class="type-meta">24px • Bold (700)</span>
+          </div>
+          <div class="type-row">
+            <span style="font-size: 18px; font-weight: 600;">Heading 2</span>
+            <span class="type-meta">18px • SemiBold (600)</span>
+          </div>
+          <div class="type-row">
+            <span style="font-size: 14px; font-weight: 400;">Body Text — Texto padrão de leitura.</span>
+            <span class="type-meta">14px • Regular (400)</span>
+          </div>
+          <div class="type-row">
+            <span style="font-size: 12px; color: #64748B;">Caption — Legendas e metadados.</span>
+            <span class="type-meta">12px • Regular (400)</span>
+          </div>
+        </div>
+
+        <!-- Espaçamentos -->
+        <div class="box-panel">
+          <div class="spacing-row">
+            <div class="spacing-bar" style="width: 8px;"></div>
+            <span class="type-meta"><strong>8px</strong> — Micro (entre ícone e texto)</span>
+          </div>
+          <div class="spacing-row">
+            <div class="spacing-bar" style="width: 16px;"></div>
+            <span class="type-meta"><strong>16px</strong> — Micro (padding interno de botões/cards)</span>
+          </div>
+          <div class="spacing-row">
+            <div class="spacing-bar" style="width: 32px;"></div>
+            <span class="type-meta"><strong>32px</strong> — Macro (separação entre blocos)</span>
+          </div>
+          <div class="spacing-row">
+            <div class="spacing-bar" style="width: 64px;"></div>
+            <span class="type-meta"><strong>64px</strong> — Macro (margem entre seções)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ATOMIC DESIGN -->
+    <section class="section">
+      <h2 class="section-title">03. Componentes (Atomic Design)</h2>
+      <p class="section-subtitle">Evolução modular dos elementos indivisíveis até organismos completos de interface.</p>
+
+      <!-- Átomos -->
+      <div class="atomic-stage">
+        <span class="atomic-tag">Átomos (Elementos Básicos)</span>
+        <div class="atoms-row">
+          <button class="btn btn-primary">Botão Primário</button>
+          <button class="btn btn-secondary">Botão Secundário</button>
+          <button class="btn btn-outline">Botão Outline</button>
+          <button class="btn btn-disabled" disabled>Desabilitado</button>
+          <input type="text" class="input-atom" placeholder="Campo de texto (Input)...">
+        </div>
+      </div>
+
+      <!-- Moléculas -->
+      <div class="atomic-stage">
+        <span class="atomic-tag">Moléculas (Agrupamento Funcional)</span>
+        <div>
+          <div class="molecule-search">
+            <input type="text" class="input-atom" placeholder="Buscar componente...">
+            <button class="btn btn-primary">Pesquisar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Organismos -->
+      <div class="atomic-stage">
+        <span class="atomic-tag">Organismos (Seção Completa de Interface)</span>
+        <nav class="organism-navbar">
+          <div class="nav-brand">
+            <span class="nav-dot"></span>
+            <span>Nexus UI</span>
+          </div>
+          <div class="nav-links">
+            <span>Fundações</span>
+            <span>Componentes</span>
+            <span>Tokens</span>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <input type="text" class="input-atom" style="min-width: 160px; padding: 6px 10px;" placeholder="Buscar...">
+            <button class="btn btn-primary" style="padding: 6px 12px;">Ir</button>
+          </div>
+        </nav>
+      </div>
+    </section>
+  </div>
+
+</body>
+</html>
